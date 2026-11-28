@@ -154,3 +154,24 @@ body table tbody tr:hover td {
 }
 
 
+
+/* V1.2 - Korrektur der Namensspalte */
+
+#entry_list_body td.e_fix {
+    background: #242424 !important;
+    background-color: #242424 !important;
+    color: #F5D76E !important;
+}
+
+#entry_list_body td.e_name {
+    background: #242424 !important;
+    color: #F5D76E !important;
+}
+
+#entry_list_body span.entry_name {
+    color: #F5D76E !important;
+    font-weight: bold !important;
+    font-size: 15px !important;
+}
+
+
