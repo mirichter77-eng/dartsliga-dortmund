@@ -203,9 +203,12 @@ img[src*="logo.jpg"] {
 
 
 
+
 /* V1.5 - Goldene Spielplanueberschrift */
 
-.top_title span.text {
+#lg_title,
+#lg_title span,
+#lg_title span.text {
     color: #F5D76E !important;
     font-weight: bold !important;
     text-shadow: 0 0 6px rgba(212, 175, 55, 0.35);
