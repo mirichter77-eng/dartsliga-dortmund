@@ -190,3 +190,15 @@ body table tbody tr:hover td {
 }
 
 
+
+/* V1.4 - Logogroesse optimieren */
+
+img[src*="logo.jpg"] {
+    max-width: 240px !important;
+    width: 80% !important;
+    height: auto !important;
+    display: block;
+    margin: 10px auto !important;
+}
+
+
