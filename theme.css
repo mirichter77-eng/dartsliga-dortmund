@@ -1,0 +1,84 @@
+
+/* DARTSLIGA DORTMUND
+   Black & Gold Theme V1.0 */
+
+:root {
+    --gold: #D4AF37;
+    --gold-light: #F5D76E;
+    --black: #101010;
+    --dark: #181818;
+    --panel: #242424;
+    --white: #F5F5F5;
+}
+
+html, body {
+    background-color: #101010 !important;
+    color: #F5F5F5 !important;
+    font-family: Arial, sans-serif;
+}
+
+header, .header {
+    background: linear-gradient(
+        135deg, #101010, #302610, #101010
+    ) !important;
+    color: #D4AF37 !important;
+    border-bottom: 2px solid #D4AF37;
+}
+
+h1, h2, h3, h4 {
+    color: #D4AF37 !important;
+    font-weight: bold;
+}
+
+table {
+    background-color: #181818 !important;
+    color: #F5F5F5 !important;
+    border: 1px solid #D4AF37 !important;
+    border-collapse: collapse;
+}
+
+th {
+    background: linear-gradient(
+        180deg, #F5D76E, #B8962E
+    ) !important;
+    color: #101010 !important;
+    font-weight: bold;
+    padding: 10px;
+}
+
+td {
+    background-color: #242424 !important;
+    color: #F5F5F5 !important;
+    border-color: #504526 !important;
+    padding: 8px;
+}
+
+tr:nth-child(even) td {
+    background-color: #191919 !important;
+}
+
+tr:hover td {
+    background-color: #39301C !important;
+    color: #F5D76E !important;
+}
+
+a {
+    color: #D4AF37 !important;
+}
+
+button, input, select, textarea {
+    background-color: #242424 !important;
+    color: #F5F5F5 !important;
+    border: 1px solid #D4AF37 !important;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #D4AF37 !important;
+    color: #101010 !important;
+}
+
+::selection {
+    background: #D4AF37;
+    color: #101010;
+}
