@@ -175,3 +175,18 @@ body table tbody tr:hover td {
 }
 
 
+
+/* V1.3 - Goldener Ligatitel */
+
+#header_title {
+    color: #D4AF37 !important;
+    font-weight: bold !important;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
+}
+
+#header_title_detail {
+    color: #F5D76E !important;
+    font-weight: normal !important;
+}
+
+
