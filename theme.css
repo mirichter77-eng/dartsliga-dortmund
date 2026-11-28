@@ -215,3 +215,26 @@ img[src*="logo.jpg"] {
 }
 
 
+
+/* V1.6 - Podiumsfarben */
+
+/* Platz 1 - Gold */
+.lg_table tbody tr:nth-child(1) td.lg_rank {
+    color: #FFD700 !important;
+    font-weight: bold !important;
+    text-shadow: 0 0 8px #B8962E;
+}
+
+/* Platz 2 - Silber */
+.lg_table tbody tr:nth-child(2) td.lg_rank {
+    color: #C0C0C0 !important;
+    font-weight: bold !important;
+}
+
+/* Platz 3 - Bronze */
+.lg_table tbody tr:nth-child(3) td.lg_rank {
+    color: #CD7F32 !important;
+    font-weight: bold !important;
+}
+
+
