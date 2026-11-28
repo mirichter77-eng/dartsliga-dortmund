@@ -262,3 +262,13 @@ td.lg_set_name span.entry_name {
 }
 
 
+
+/* V1.9 - Dunkler Hintergrund der Spieluebersicht */
+
+#lg_match_container {
+    background: #181818 !important;
+    background-color: #181818 !important;
+    scrollbar-color: #8C7329 #181818;
+}
+
+
