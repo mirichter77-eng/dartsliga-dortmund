@@ -82,3 +82,75 @@ button:hover {
     background: #D4AF37;
     color: #101010;
 }
+
+/* DARTSLIGA DORTMUND
+   Update V1.1 - Black & Gold */
+
+body table tbody tr td:first-child,
+body table tbody tr th[scope="row"] {
+    background: #242424 !important;
+    color: #F5D76E !important;
+    font-weight: bold !important;
+}
+
+body table tbody tr td:first-child * {
+    color: #F5D76E !important;
+}
+
+/* Navigation und Reiter */
+
+[role="tab"],
+[role="tab"] *,
+.ui-tabs-nav li,
+.ui-tabs-nav a,
+.tab,
+.tabs {
+    color: #D4AF37 !important;
+    border-color: #D4AF37 !important;
+}
+
+/* Kopfbereich */
+
+header,
+.header,
+.ui-header,
+[data-role="header"] {
+    background: linear-gradient(
+        135deg, #101010, #352B15, #101010
+    ) !important;
+    color: #F5D76E !important;
+    border-bottom: 2px solid #D4AF37 !important;
+}
+
+header h1,
+.header h1,
+.ui-title {
+    color: #F5D76E !important;
+    font-size: 22px !important;
+    font-weight: bold !important;
+}
+
+/* Tabellenoptik */
+
+body table td {
+    font-size: 15px !important;
+    border-color: #504526 !important;
+}
+
+body table th {
+    background: linear-gradient(
+        180deg,
+        #FFEDAC 0%,
+        #D4AF37 50%,
+        #A17B21 100%
+    ) !important;
+    color: #101010 !important;
+    font-weight: bold !important;
+}
+
+body table tbody tr:hover td {
+    background: #39301C !important;
+    color: #F5D76E !important;
+}
+
+
