@@ -247,3 +247,16 @@ td.lg_set_name span.entry_name {
 }
 
 
+
+/* V1.8 - Gewinnergebnisse in Gruen */
+
+td.lg_set_result span.lg_box.win {
+    background: #19452A !important;
+    color: #81C784 !important;
+    border: 1px solid #4CAF50 !important;
+    font-weight: bold !important;
+    border-radius: 4px;
+    text-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+}
+
+
