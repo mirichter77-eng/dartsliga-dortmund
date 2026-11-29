@@ -1,0 +1,77 @@
+{
+  "updated": "26.11.2026",
+  "stats": [
+    {
+      "name": "René",
+      "points": 13,
+      "maximums": 1,
+      "finish": null,
+      "active": true,
+      "shortleg": null,
+      "setup": null,
+      "double": null
+    },
+    {
+      "name": "David",
+      "points": 11,
+      "maximums": 0,
+      "finish": 115,
+      "active": true,
+      "shortleg": null,
+      "setup": null,
+      "double": null
+    },
+    {
+      "name": "Micha",
+      "points": 10,
+      "maximums": 0,
+      "finish": null,
+      "active": true,
+      "shortleg": null,
+      "setup": null,
+      "double": null
+    },
+    {
+      "name": "Carsten",
+      "points": 5,
+      "maximums": 2,
+      "finish": null,
+      "active": true,
+      "shortleg": null,
+      "setup": null,
+      "double": null
+    },
+    {
+      "name": "Gia",
+      "points": 3,
+      "maximums": 0,
+      "finish": null,
+      "active": true,
+      "shortleg": null,
+      "setup": null,
+      "double": null
+    },
+    {
+      "name": "Jamie",
+      "points": 3,
+      "maximums": 0,
+      "finish": null,
+      "active": false,
+      "shortleg": null
+    }
+  ],
+  "champions": [
+    {
+      "season": "I",
+      "name": "René"
+    },
+    {
+      "season": "II",
+      "name": "David"
+    },
+    {
+      "season": "III",
+      "name": "David"
+    }
+  ]
+}
