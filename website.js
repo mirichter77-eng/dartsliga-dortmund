@@ -2,10 +2,23 @@
 (async () => {
  const response = await fetch('league-data.json', {cache:'no-cache'});
  if(!response.ok) throw new Error('Ligadaten nicht verfügbar');
- const {stats, champions, updated} = await response.json();
+ const {stats, champions, updated, tournaments = []} = await response.json();
  document.querySelector('#rangliste .pill').textContent='Stand: '+updated;
- document.querySelector('#rangliste .ranking-note').textContent='Quelle: ewige Rangliste, Stand '+updated+'. 180er entsprechen den bisher erfassten Werten; ältere Einträge sind teilweise leer. Ein Strich beim Highfinish bedeutet: kein Wert erfasst. Jamie bleibt als ehemaliger Spieler in der historischen Wertung.';
+ document.querySelector('#rangliste .ranking-note').textContent='Wertung seit Saison II: Ligasaisons und offizielle Abschlussturniere. Quelle: ewige Rangliste, Stand '+updated+'. 180er entsprechen den bisher erfassten Werten; ältere Einträge sind teilweise leer. Ein Strich beim Highfinish bedeutet: kein Wert erfasst. Jamie bleibt als ehemaliger Spieler in der historischen Wertung.';
  stats.forEach(p=>p.titles=champions.filter(c=>c.name===p.name).length);
+ stats.forEach(p=>p.tournamentTitles=tournaments.filter(t=>t.name===p.name).length);
+ const th=document.getElementById('tournament-history');
+ const rankPoints=i=>[5,4,3][i]??1;
+ tournaments.forEach(t=>{
+   if(!t.name)return;
+   const tile=document.createElement('article');tile.className='tile';const label=document.createElement('div');label.className='eyebrow';label.textContent='Turniersieger · Saison '+t.season;const name=document.createElement('strong');name.textContent='🏆 '+t.name;tile.append(label,name);th.append(tile);
+   let tb=document.getElementById('tournament-'+t.season.toLowerCase()+'-body');
+   if(t.season==='III'){
+     document.getElementById('tournament-iii-winner').textContent='🏆 Sieger: '+t.name;
+     const content=document.getElementById('tournament-iii-content');content.replaceChildren();const wrap=document.createElement('div');wrap.className='ranking-wrap';const table=document.createElement('table');table.className='ranking-table';table.innerHTML='<caption>Abschlussturnier III · Platzierungen</caption><thead><tr><th scope="col">Platz</th><th scope="col">Spieler</th><th scope="col">Ranglistenpunkte</th></tr></thead><tbody></tbody>';tb=table.querySelector('tbody');wrap.append(table);content.append(wrap);
+   }
+   if(tb)t.placements.forEach((n,i)=>{const tr=document.createElement('tr');[i+1,n,rankPoints(i)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});tb.append(tr);});
+ });
  const history=document.getElementById('champion-history');
  champions.forEach(c=>{const tile=document.createElement('article');tile.className='tile';const label=document.createElement('div');label.className='eyebrow';label.textContent='Meister · Saison '+c.season;const name=document.createElement('strong');name.textContent=c.name;tile.append(label,name);history.append(tile);});
  const ranked = [...stats].sort((a,b)=>b.points-a.points);

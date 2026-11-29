@@ -8,8 +8,13 @@
       "finish": null,
       "active": true,
       "shortleg": null,
-      "setup": null,
-      "double": null
+      "setup": "Harrows Luke Woodhouse · 22 g",
+      "double": "D16, D20, D6",
+      "nickname": "Dartolomeus",
+      "shaft": "L-Style 260",
+      "flight": "L-Style L-System",
+      "hand": "Rechts",
+      "best": "1. Platz"
     },
     {
       "name": "David",
@@ -18,8 +23,13 @@
       "finish": 115,
       "active": true,
       "shortleg": null,
-      "setup": null,
-      "double": null
+      "setup": "Target Bolide Void 03 · 22 g",
+      "double": "D2, D20",
+      "nickname": "Old Shatterhand",
+      "shaft": "Target K-Flex · 26 mm",
+      "flight": "Target K-Flex",
+      "hand": "Rechts",
+      "best": "1. Platz"
     },
     {
       "name": "Micha",
@@ -28,8 +38,13 @@
       "finish": null,
       "active": true,
       "shortleg": null,
-      "setup": null,
-      "double": null
+      "setup": "Target Ultra Marine 02 · 21 g",
+      "double": "D16",
+      "nickname": "Viking",
+      "shaft": "L-Style 260",
+      "flight": "L-Style L-System",
+      "hand": "Rechts",
+      "best": "2. Platz"
     },
     {
       "name": "Carsten",
@@ -38,8 +53,13 @@
       "finish": null,
       "active": true,
       "shortleg": null,
-      "setup": null,
-      "double": null
+      "setup": "Pool-Position Dortmund (Hausmarke) · 25 g",
+      "double": "D16",
+      "nickname": "Carsten mit C",
+      "shaft": "Carbon · Short",
+      "flight": "Pentathlon",
+      "hand": "Rechts",
+      "best": "4. Platz"
     },
     {
       "name": "Gia",
@@ -48,8 +68,13 @@
       "finish": null,
       "active": true,
       "shortleg": null,
-      "setup": null,
-      "double": null
+      "setup": "Target Nathan Aspinall Gen 2 · 23 g",
+      "double": "D20",
+      "nickname": "The Italian Stallion",
+      "shaft": "Carbon",
+      "flight": "Standard",
+      "hand": "Rechts",
+      "best": "4. Platz"
     },
     {
       "name": "Jamie",
@@ -72,6 +97,26 @@
     {
       "season": "III",
       "name": "David"
+    }
+  ],
+  "tournaments": [
+    {
+      "season": "II",
+      "name": "René",
+      "placements": [
+        "René",
+        "Micha",
+        "Carsten",
+        "David",
+        "Gia",
+        "Jamie"
+      ]
+    },
+    {
+      "season": "III",
+      "date": "05.12.2026",
+      "name": null,
+      "placements": []
     }
   ]
 }
