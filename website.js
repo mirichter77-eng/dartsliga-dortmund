@@ -37,3 +37,16 @@
    card.querySelectorAll('[data-stat]').forEach(el=>{el.textContent=p[el.dataset.stat]??(el.dataset.stat==='setup'?'Noch offen':'–');});
  });
 })().catch(error=>{console.error(error);const msg=document.createElement('p');msg.className='ranking-note';msg.setAttribute('role','alert');msg.textContent='Ligadaten konnten nicht geladen werden. Bitte Seite neu laden.';document.querySelector('#rangliste .ranking-wrap').after(msg);});
+
+// News: separate data source, independent of league statistics.
+(async()=>{
+ const nav=document.getElementById('news-nav'),badge=document.getElementById('news-new'),feed=document.getElementById('news-feed');
+ const res=await fetch('news.json',{cache:'no-cache'});if(!res.ok)throw new Error('News nicht verfügbar');
+ const {posts=[]}=await res.json();posts.sort((a,b)=>b.date.localeCompare(a.date));
+ if(!posts.length){feed.textContent='Noch keine News.';return;}
+ const key='dartsliga-dortmund-news-read';let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(seen))seen=[];}catch{}
+ const refresh=()=>{const unread=posts.some(p=>!seen.includes(p.id));nav.classList.toggle('unread',unread);badge.hidden=!unread;};
+ const mark=()=>{seen=[...new Set([...seen,...posts.map(p=>p.id)])];try{localStorage.setItem(key,JSON.stringify(seen));}catch{}refresh();};
+ function card(p){const a=document.createElement('article');a.className='news-card';if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.alt||p.title;img.loading='lazy';a.append(img);}const c=document.createElement('div');c.className='news-copy';for(const [tag,cls,value] of [['div','eyebrow',p.date.split('-').reverse().join('.')+' · '+p.category],['h3','',p.title],['h4','',p.subtitle],['p','',p.text],['p','tagline',p.tagline]]){if(!value)continue;const el=document.createElement(tag);el.className=cls;el.textContent=value;c.append(el);}a.append(c);return a;}
+ feed.replaceChildren(card(posts[0]));if(posts.length>1){const older=document.createElement('details');older.className='news-older';const sum=document.createElement('summary');sum.textContent='Ältere Nachrichten';older.append(sum,...posts.slice(1).map(card));feed.append(older);}refresh();nav.addEventListener('click',mark);if(location.hash==='#news')mark();window.addEventListener('hashchange',()=>{if(location.hash==='#news')mark();});
+})().catch(e=>{console.error(e);document.getElementById('news-feed').textContent='News konnten nicht geladen werden. Bitte Seite neu laden.';});
