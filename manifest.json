@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Dartsliga Dortmund",
+  "short_name": "Dartsliga",
+  "description": "Die offizielle Ligaseite: News, Spieler, Tabellen und Spielplan.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "icons": [{"src":"logo.jpg","sizes":"1536x1536","type":"image/jpeg","purpose":"any"}]
+}
