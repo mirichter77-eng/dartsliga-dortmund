@@ -101,6 +101,13 @@
   ],
   "tournaments": [
     {
+      "season": "I",
+      "name": "David",
+      "placements": [
+        "David"
+      ]
+    },
+    {
       "season": "II",
       "name": "René",
       "placements": [
