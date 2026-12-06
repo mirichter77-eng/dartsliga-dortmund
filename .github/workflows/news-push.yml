@@ -1,0 +1,92 @@
+name: News Push
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'news.json'
+
+permissions:
+  contents: read
+
+jobs:
+  send-news:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect and send new posts
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          ONESIGNAL_APP_ID: "75d5c90f-4563-4da9-a733-24dea243a481"
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import subprocess
+          import urllib.request
+          import uuid
+
+          previous = subprocess.check_output(
+              ["git", "show", os.environ["BEFORE_SHA"] + ":news.json"],
+              text=True
+          )
+
+          old_posts = json.loads(previous)["posts"]
+
+          with open("news.json", encoding="utf-8") as file:
+              new_posts = json.load(file)["posts"]
+
+          old_ids = {post["id"] for post in old_posts}
+          fresh_posts = [
+              post for post in new_posts
+              if post["id"] not in old_ids
+          ]
+
+          if not fresh_posts:
+              print("Keine neuen News.")
+              raise SystemExit(0)
+
+          for post in reversed(fresh_posts):
+              payload = {
+                  "app_id": os.environ["ONESIGNAL_APP_ID"],
+                  "target_channel": "push",
+                  "included_segments": ["Total Subscriptions"],
+                  "headings": {
+                      "en": post["title"]
+                  },
+                  "contents": {
+                      "en": post.get("subtitle") or
+                            "Neue News aus der Dartsliga Dortmund!"
+                  },
+                  "url": "https://mirichter77-eng.github.io/dartsliga-dortmund/#news",
+                  "idempotency_key": str(uuid.uuid5(
+                      uuid.NAMESPACE_URL,
+                      os.environ["ONESIGNAL_APP_ID"] + "/" + post["id"]
+                  ))
+              }
+
+              request = urllib.request.Request(
+                  "https://api.onesignal.com/notifications?c=push",
+                  data=json.dumps(payload).encode("utf-8"),
+                  headers={
+                      "Authorization": "Key " + os.environ["ONESIGNAL_API_KEY"],
+                      "Content-Type": "application/json"
+                  },
+                  method="POST"
+              )
+
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  result = json.load(response)
+                  if not result.get("id"):
+                      raise RuntimeError("Keine Nachricht erstellt.")
+
+              print("Push erstellt: " + post["title"])
+          PY
