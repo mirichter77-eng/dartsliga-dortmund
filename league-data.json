@@ -1,24 +1,9 @@
 {
-  "updated": "26.11.2026",
+  "updated": "06.12.2026",
   "stats": [
     {
-      "name": "René",
-      "points": 13,
-      "maximums": 1,
-      "finish": null,
-      "active": true,
-      "shortleg": null,
-      "setup": "Harrows Luke Woodhouse · 22 g",
-      "double": "D20, D16, D12",
-      "nickname": "Dartolomeus",
-      "shaft": "L-Style 260",
-      "flight": "L-Style L-System",
-      "hand": "Rechts",
-      "best": "1. Platz"
-    },
-    {
       "name": "David",
-      "points": 11,
+      "points": 15,
       "maximums": 0,
       "finish": 115,
       "active": true,
@@ -33,7 +18,7 @@
     },
     {
       "name": "Micha",
-      "points": 10,
+      "points": 15,
       "maximums": 0,
       "finish": null,
       "active": true,
@@ -47,8 +32,23 @@
       "best": "2. Platz"
     },
     {
+      "name": "René",
+      "points": 14,
+      "maximums": 1,
+      "finish": null,
+      "active": true,
+      "shortleg": null,
+      "setup": "Harrows Luke Woodhouse · 22 g",
+      "double": "D20, D16, D12",
+      "nickname": "Dartolomeus",
+      "shaft": "L-Style 260",
+      "flight": "L-Style L-System",
+      "hand": "Rechts",
+      "best": "1. Platz"
+    },
+    {
       "name": "Carsten",
-      "points": 5,
+      "points": 8,
       "maximums": 2,
       "finish": null,
       "active": true,
@@ -63,7 +63,7 @@
     },
     {
       "name": "Gia",
-      "points": 3,
+      "points": 4,
       "maximums": 0,
       "finish": null,
       "active": true,
@@ -122,8 +122,16 @@
     {
       "season": "III",
       "date": "05.12.2026",
-      "name": null,
-      "placements": []
+      "name": "Micha",
+      "placements": [
+        "Micha",
+        "David",
+        "Carsten",
+        "René",
+        "Gia"
+      ],
+      "final": "Micha 3:2 David",
+      "finalNote": "David begann als ungeschlagener Finalist mit 1:0 Vorsprung. Tatsächlich gespielte Legs: 3:1 für Micha."
     }
   ]
 }
