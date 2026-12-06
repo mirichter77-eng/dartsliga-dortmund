@@ -13,6 +13,7 @@ permissions:
 jobs:
   send-news:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -33,6 +34,7 @@ jobs:
           import subprocess
           import urllib.request
           import uuid
+          import time
 
           previous = subprocess.check_output(
               ["git", "show", os.environ["BEFORE_SHA"] + ":news.json"],
@@ -54,6 +56,41 @@ jobs:
               print("Keine neuen News.")
               raise SystemExit(0)
 
+          base_url = "https://mirichter77-eng.github.io/dartsliga-dortmund/"
+          fresh_ids = {post["id"] for post in fresh_posts}
+
+          print("Warte auf Website-Veroeffentlichung.")
+
+          deadline = time.monotonic() + 300
+
+          while time.monotonic() < deadline:
+              try:
+                  check_url = base_url + "news.json?check=" + str(time.time_ns())
+
+                  request = urllib.request.Request(
+                      check_url,
+                      headers={"Cache-Control": "no-cache"}
+                  )
+
+                  with urllib.request.urlopen(request, timeout=10) as response:
+                      online_posts = json.load(response)["posts"]
+
+                  online_ids = {post["id"] for post in online_posts}
+
+                  if fresh_ids.issubset(online_ids):
+                      print("Neue News sind online.")
+                      break
+
+              except Exception:
+                  print("Website noch nicht bereit.")
+
+              time.sleep(10)
+
+          else:
+              raise RuntimeError(
+                  "Veroeffentlichung nicht bestaetigt. Kein Push versendet."
+              )
+
           for post in reversed(fresh_posts):
               payload = {
                   "app_id": os.environ["ONESIGNAL_APP_ID"],
@@ -66,7 +103,7 @@ jobs:
                       "en": post.get("subtitle") or
                             "Neue News aus der Dartsliga Dortmund!"
                   },
-                  "url": "https://mirichter77-eng.github.io/dartsliga-dortmund/#news",
+                  "url": base_url + "#news",
                   "idempotency_key": str(uuid.uuid5(
                       uuid.NAMESPACE_URL,
                       os.environ["ONESIGNAL_APP_ID"] + "/" + post["id"]
