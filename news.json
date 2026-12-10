@@ -1,6 +1,17 @@
 {
   "posts": [
-      {
+    {
+      "id": "season-iv-2026-12-10",
+      "date": "2026-12-10",
+      "category": "Saisonankündigung",
+      "title": "SEASON IV – A NEW CHAPTER",
+      "subtitle": "Die Auslosung ist abgeschlossen. Der Spielplan steht.",
+      "image": "logo.jpg",
+      "alt": "Dartsliga Dortmund – Season IV",
+      "text": "Fünf Spieler. Zehn Spieltage. Zwanzig Begegnungen. Ein Ziel – die Krone der Dartsliga Dortmund. Der vollständige Spielplan inklusive aller Begegnungen und Freilose ist ab sofort auf unserer Homepage verfügbar. Auch die offizielle Ligatabelle und die Saisonstatistiken sind bereits verlinkt. Am 4. Januar 2027 beginnt der Kampf um den Titel.",
+      "tagline": "NEW SEASON. NEW BATTLES. ONE CHAMPION."
+    },
+    {
       "id": "push-system-2026-12-06",
       "date": "2026-12-06",
       "category": "Liga-Update",
@@ -10,7 +21,8 @@
       "alt": "Dartsliga Dortmund Logo",
       "text": "Ab sofort könnt ihr Liga-News, Spielergebnisse und Turnierankündigungen direkt als Push-Benachrichtigung auf eurem Smartphone erhalten. Aktiviert einfach die Benachrichtigungen in unserer Dartsliga-App und bleibt immer auf dem Laufenden.",
       "tagline": "STAY CONNECTED. STAY IN THE GAME."
-    },  {
+    },
+    {
       "id": "finale-s3-result-2026-12-06",
       "date": "2026-12-06",
       "category": "Turnierbericht",
