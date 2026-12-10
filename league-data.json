@@ -133,5 +133,63 @@
       "final": "Micha 3:2 David",
       "finalNote": "David begann als ungeschlagener Finalist mit 1:0 Vorsprung. Tatsächlich gespielte Legs: 3:1 für Micha."
     }
-  ]
+  ],
+  "seasonIV": {
+    "title": "Season IV – A New Chapter",
+    "startDate": "2027-01-04",
+    "n01Url": "https://n01darts.com/n01/league/season.php?id=t_8LR1_6952",
+    "players": ["Carsten", "David", "Micha", "Gia", "René"],
+    "matchdays": [
+      {
+        "day": 1,
+        "matches": [["Carsten", "David"], ["Gia", "René"]],
+        "bye": "Micha"
+      },
+      {
+        "day": 2,
+        "matches": [["Carsten", "Micha"], ["Gia", "David"]],
+        "bye": "René"
+      },
+      {
+        "day": 3,
+        "matches": [["Micha", "René"], ["Gia", "Carsten"]],
+        "bye": "David"
+      },
+      {
+        "day": 4,
+        "matches": [["René", "Carsten"], ["Micha", "David"]],
+        "bye": "Gia"
+      },
+      {
+        "day": 5,
+        "matches": [["David", "René"], ["Gia", "Micha"]],
+        "bye": "Carsten"
+      },
+      {
+        "day": 6,
+        "matches": [["David", "Carsten"], ["René", "Gia"]],
+        "bye": "Micha"
+      },
+      {
+        "day": 7,
+        "matches": [["Micha", "Carsten"], ["David", "Gia"]],
+        "bye": "René"
+      },
+      {
+        "day": 8,
+        "matches": [["René", "Micha"], ["Carsten", "Gia"]],
+        "bye": "David"
+      },
+      {
+        "day": 9,
+        "matches": [["Carsten", "René"], ["David", "Micha"]],
+        "bye": "Gia"
+      },
+      {
+        "day": 10,
+        "matches": [["René", "David"], ["Micha", "Gia"]],
+        "bye": "Carsten"
+      }
+    ]
+  }
 }
