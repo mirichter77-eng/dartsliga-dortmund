@@ -99,3 +99,17 @@ nav #news-nav{border:1px solid #77602b;border-radius:6px;padding:6px 10px;color:
     grid-template-columns: 1fr;
   }
 }
+
+/* V1.12 – Moments of Glory */
+#galerie .gallery-event > .eyebrow { margin-bottom: 6px; }
+#galerie .gallery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:18px; }
+#galerie .gallery-card { margin:0; min-width:0; overflow:hidden; border:1px solid var(--gold); border-radius:12px; background:linear-gradient(145deg,#232323,#171717); }
+#galerie .gallery-card > a { display:block; background:#101010; }
+#galerie .gallery-card img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:contain; }
+#galerie .gallery-card > a:hover img { filter:brightness(1.06); }
+#galerie .gallery-card > a:focus-visible { outline-offset:-4px; }
+#galerie figcaption { padding:18px; border-top:1px solid var(--line); }
+#galerie figcaption h4 { color:var(--light); margin:6px 0; font-size:1.15rem; }
+#galerie figcaption p { margin:0; color:var(--muted); font-size:.9rem; }
+#galerie .gallery-note { margin:16px 0 0; font-size:.8rem; }
+@media (max-width:600px) { #galerie .gallery-grid { grid-template-columns:1fr; } #galerie .gallery-event { padding:14px; } }
