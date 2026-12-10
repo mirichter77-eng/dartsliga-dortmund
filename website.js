@@ -50,3 +50,82 @@
  function card(p){const a=document.createElement('article');a.className='news-card';if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.alt||p.title;img.loading='lazy';a.append(img);}const c=document.createElement('div');c.className='news-copy';for(const [tag,cls,value] of [['div','eyebrow',p.date.split('-').reverse().join('.')+' · '+p.category],['h3','',p.title],['h4','',p.subtitle],['p','',p.text],['p','tagline',p.tagline]]){if(!value)continue;const el=document.createElement(tag);el.className=cls;el.textContent=value;c.append(el);}a.append(c);return a;}
  feed.replaceChildren(card(posts[0]));if(posts.length>1){const older=document.createElement('details');older.className='news-older';const sum=document.createElement('summary');sum.textContent='Ältere Nachrichten';older.append(sum,...posts.slice(1).map(card));feed.append(older);}refresh();nav.addEventListener('click',mark);if(location.hash==='#news')mark();window.addEventListener('hashchange',()=>{if(location.hash==='#news')mark();});
 })().catch(e=>{console.error(e);document.getElementById('news-feed').textContent='News konnten nicht geladen werden. Bitte Seite neu laden.';});
+
+// Season IV – A New Chapter
+(async () => {
+  const container = document.getElementById('season-iv-matchdays');
+  if (!container) return;
+
+  try {
+    const response = await fetch('league-data.json', {
+      cache: 'no-cache'
+    });
+
+    if (!response.ok) {
+      throw new Error('Spielplan nicht verfügbar');
+    }
+
+    const { seasonIV } = await response.json();
+
+    if (!seasonIV || !Array.isArray(seasonIV.matchdays)) {
+      throw new Error('Saison IV nicht verfügbar');
+    }
+
+    container.replaceChildren();
+
+    for (const [title, days] of [
+      ['Hinrunde', seasonIV.matchdays.filter(d => d.day <= 5)],
+      ['Rückrunde', seasonIV.matchdays.filter(d => d.day > 5)]
+    ]) {
+      const heading = document.createElement('h4');
+      heading.className = 'season-round-title';
+      heading.textContent = title;
+
+      const grid = document.createElement('div');
+      grid.className = 'season-matchdays';
+
+      days.forEach(day => {
+        const card = document.createElement('article');
+        card.className = 'matchday-card';
+
+        const label = document.createElement('h4');
+        label.className = 'matchday-title';
+        label.textContent = 'Spieltag ' + day.day;
+        card.append(label);
+
+        day.matches.forEach(([home, away]) => {
+          const match = document.createElement('div');
+          match.className = 'matchday-match';
+
+          const left = document.createElement('span');
+          left.className = 'matchday-player';
+          left.textContent = home;
+
+          const versus = document.createElement('span');
+          versus.className = 'matchday-versus';
+          versus.textContent = 'VS';
+
+          const right = document.createElement('span');
+          right.className = 'matchday-player';
+          right.textContent = away;
+
+          match.append(left, versus, right);
+          card.append(match);
+        });
+
+        const bye = document.createElement('div');
+        bye.className = 'matchday-bye';
+        bye.textContent = 'Freilos: ' + day.bye;
+
+        card.append(bye);
+        grid.append(card);
+      });
+
+      container.append(heading, grid);
+    }
+  } catch (error) {
+    console.error(error);
+    container.textContent =
+      'Spielplan konnte nicht geladen werden.';
+  }
+})();

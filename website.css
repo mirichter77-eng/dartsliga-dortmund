@@ -33,3 +33,69 @@ nav #news-nav{border:1px solid #77602b;border-radius:6px;padding:6px 10px;color:
 
 /* V1.9 – App installation and offline notice */
 .app-install{max-width:520px;margin:14px auto 0;line-height:1.6}.app-install summary{cursor:pointer;color:var(--light)}.app-install p{font-size:.85rem;margin:8px 0}.app-install button{background:#e8bf50;color:#15120a;border:0;border-radius:7px;padding:10px 16px;font-weight:800;cursor:pointer}.app-install button[hidden],#offline-note[hidden]{display:none}#offline-note{margin:12px 0;padding:10px 14px;border:1px solid #9a7b30;border-radius:8px;background:#2d2515;color:#f5d76e;font-size:.9rem}body{padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* V1.11 – Season IV matchdays */
+#season-iv-matchdays .season-round-title {
+  color: var(--light);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin: 24px 0 12px;
+  font-size: 1rem;
+}
+#season-iv-matchdays .season-matchdays {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#season-iv-matchdays .matchday-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #a98a32;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #232323, #171717);
+}
+#season-iv-matchdays .matchday-title {
+  margin: 0;
+  padding: 10px 8px;
+  background: linear-gradient(180deg, #f5d76e, #b58d2c);
+  color: #15120a;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-size: .9rem;
+}
+#season-iv-matchdays .matchday-match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+#season-iv-matchdays .matchday-player {
+  text-align: center;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#season-iv-matchdays .matchday-versus {
+  color: var(--gold);
+  font-size: .75rem;
+  font-weight: 900;
+}
+#season-iv-matchdays .matchday-bye {
+  background: #282217;
+  color: var(--light);
+  font-size: .85rem;
+  text-align: center;
+  padding: 10px;
+}
+@media (max-width: 900px) {
+  #season-iv-matchdays .season-matchdays {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  #season-iv-matchdays .season-matchdays {
+    grid-template-columns: 1fr;
+  }
+}
